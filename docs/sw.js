@@ -1,20 +1,21 @@
 // Network first, so visitors always get the latest version; cache when offline.
 // Add new site files to ASSETS or they will not be available offline.
+// The versions here and in index.html are written by tools/stamp.js.
 const PREFIX = 'hashnow-';
-const CACHE = `${PREFIX}v1`;
+const CACHE = `${PREFIX}f34b9a0133`;
 const ASSETS = [
   './',
   'index.html',
   'site.webmanifest',
-  'css/style.css',
+  'css/style.css?v=b0bc53a4c8',
   'fonts/work-sans.woff2',
-  'js/theme.js',
-  'js/hasher.js',
-  'js/script.js',
-  'js/hash-wasm/md5.umd.min.js',
-  'js/hash-wasm/sha1.umd.min.js',
-  'js/hash-wasm/sha256.umd.min.js',
-  'js/hash-wasm/sha512.umd.min.js',
+  'js/theme.js?v=35cf27ab97',
+  'js/hasher.js?v=fed57c148d',
+  'js/script.js?v=d249cc3fa6',
+  'js/hash-wasm/md5.umd.min.js?v=b437f79fef',
+  'js/hash-wasm/sha1.umd.min.js?v=ece1527df7',
+  'js/hash-wasm/sha256.umd.min.js?v=0ab0ba5a82',
+  'js/hash-wasm/sha512.umd.min.js?v=ef8bd02935',
   'images/by-avropi-labs-for-light.svg',
   'images/by-avropi-labs-for-dark.svg',
   'icons/hashnow-32.png',
@@ -50,7 +51,7 @@ async function networkFirst(request) {
     if (response.ok) await cache.put(request, response.clone());
     return response;
   } catch (err) {
-    const cached = await cache.match(request, { ignoreSearch: true });
+    const cached = await cache.match(request, { ignoreSearch: request.mode === 'navigate' });
     if (cached) return cached;
     throw err;
   }

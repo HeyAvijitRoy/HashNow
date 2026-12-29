@@ -58,3 +58,9 @@ test('finds the hash in pasted text', () => {
     assert.equal(parseHash(text), null);
   }
 });
+
+test('CSS and JS links carry the current version (fix: node tools/stamp.js)', () => {
+  const stamp = path.join(__dirname, '..', 'tools', 'stamp.js');
+  const { status, stderr } = require('node:child_process').spawnSync(process.execPath, [stamp, '--check'], { encoding: 'utf8' });
+  assert.equal(status, 0, stderr);
+});

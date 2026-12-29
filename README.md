@@ -77,6 +77,12 @@ Run the hashing tests from the repo root (Node 20+, nothing to install):
 node --test tests/hasher.test.js
 ```
 
+After changing any CSS or JS in `docs/`, update the versions in its links, or visitors may get old files:
+
+```bash
+node tools/stamp.js
+```
+
 ---
 
 ## License
