@@ -20,7 +20,7 @@
   <link rel="manifest" href="site.webmanifest" />
 
   <script src="js/theme.js?v=35cf27ab97"></script>
-  <link rel="stylesheet" href="css/style.css?v=b0bc53a4c8" />
+  <link rel="stylesheet" href="css/style.css?v=d96984dd98" />
 </head>
 <body>
 
@@ -41,15 +41,15 @@
     <div class="inputs">
       <button id="fileDropZone" class="drop-zone" type="button">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7ZM14 3v4h4M12 11v6M9.5 14.5 12 17l2.5-2.5" /></svg>
-        <strong>Choose a file</strong>
-        <span class="muted">or drop it anywhere on this page</span>
+        <strong id="chooseLabel">Choose files</strong>
+        <span class="muted">or drop them anywhere on this page</span>
       </button>
       <div>
         <label for="textInput" class="visually-hidden">Text to hash</label>
         <textarea id="textInput" placeholder="Or type or paste text here" spellcheck="false"></textarea>
       </div>
     </div>
-    <input type="file" id="fileInput" hidden />
+    <input type="file" id="fileInput" multiple hidden />
     <div id="fileRow" class="file" hidden>
       <span id="fileNameText"></span>
       <button id="clearFileBtn" class="text-button" type="button">Remove file</button>
@@ -63,6 +63,7 @@
         <label class="option"><input type="radio" name="algorithm" value="SHA-1" /><span>SHA-1</span></label>
         <label class="option"><input type="radio" name="algorithm" value="MD5" /><span>MD5</span></label>
       </fieldset>
+      <button id="resetBtn" class="text-button" type="button">Reset everything</button>
     </div>
     <p id="weakNote" class="note muted" hidden></p>
 
@@ -82,15 +83,33 @@
         <button id="cancelBtn" class="copy" type="button">Cancel</button>
       </div>
       <p id="elapsedTime" class="status" hidden></p>
+      <div id="actions" class="actions" hidden>
+        <button id="copyLinkBtn" class="text-button" type="button">Copy check link</button>
+        <button id="saveListBtn" class="text-button" type="button">Save checksum file</button>
+      </div>
     </section>
 
-    <div class="expected">
-      <label for="compareInput">Compare with the hash you were given</label>
-      <div>
-        <input id="compareInput" placeholder="Paste it here" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="compareHint" />
-        <button id="resetBtn" class="reset" type="button">Reset</button>
+    <section id="listSection" class="list" aria-label="Files" hidden>
+      <div class="list-top">
+        <h2 id="listTitle"></h2>
+        <button id="removeAllBtn" class="text-button" type="button">Remove all files</button>
       </div>
-      <p id="compareHint" class="note muted">The algorithm is picked from the hash you paste. A whole line from a checksum file works too.</p>
+      <ul id="fileList"></ul>
+      <details id="missing" hidden>
+        <summary id="missingTitle"></summary>
+        <ul id="missingList"></ul>
+      </details>
+    </section>
+
+    <div id="listSource" class="expected source" hidden>
+      <p>Checking against <strong id="listSourceName"></strong></p>
+      <button id="removeListBtn" class="text-button" type="button">Remove checksum file</button>
+    </div>
+    <div id="compareBox" class="expected">
+      <label for="compareInput">Compare with the hash you were given</label>
+      <input id="compareInput" placeholder="Paste it here" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="compareHint" />
+      <p id="linkNote" class="note" hidden>This hash came from the link you opened. Trust it only as much as the page or person that gave you the link.</p>
+      <p id="compareHint" class="note muted">The algorithm is picked from the hash you paste. To check several files, choose them together with their checksum file, such as SHA256SUMS.</p>
     </div>
 
     <div class="help">
@@ -101,6 +120,10 @@
           <li>Paste it above, then choose the file you downloaded.</li>
           <li>Green means the file matches that hash. If it is red, don't open the file. Download it again from the official site.</li>
         </ol>
+      </section>
+      <section>
+        <h2>If you share files</h2>
+        <p>Choose the files, then save a checksum file and publish it next to them. For a single file you can also copy a check link. It opens this page with the right hash already filled in.</p>
       </section>
       <section>
         <h2>Which algorithm to use</h2>
@@ -132,7 +155,8 @@
   <script src="js/hash-wasm/sha512.umd.min.js?v=ef8bd02935"></script>
   <script src="js/hash-wasm/sha1.umd.min.js?v=ece1527df7"></script>
   <script src="js/hash-wasm/md5.umd.min.js?v=b437f79fef"></script>
-  <script src="js/hasher.js?v=fed57c148d"></script>
-  <script src="js/script.js?v=d249cc3fa6"></script>
+  <script src="js/hasher.js?v=1fdfe0b069"></script>
+  <script src="js/checksums.js?v=2d715a8cfa"></script>
+  <script src="js/script.js?v=f84efb51d2"></script>
 </body>
 </html>

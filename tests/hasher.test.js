@@ -9,10 +9,11 @@ const vm = require('node:vm');
 
 const js = path.join(__dirname, '..', 'docs', 'js');
 for (const file of ['hash-wasm/md5.umd.min.js', 'hash-wasm/sha1.umd.min.js',
-  'hash-wasm/sha256.umd.min.js', 'hash-wasm/sha512.umd.min.js', 'hasher.js']) {
+  'hash-wasm/sha256.umd.min.js', 'hash-wasm/sha512.umd.min.js', 'hasher.js', 'checksums.js']) {
   vm.runInThisContext(fs.readFileSync(path.join(js, file), 'utf8'), { filename: file });
 }
-const { CHUNK_SIZE, hashText, hashBlob, parseHash } = vm.runInThisContext('HashNow');
+const { CHUNK_SIZE, hashText, hashBlob } = vm.runInThisContext('HashNow');
+const { parseHash, parseList, formatList, decode, isListName, isUnsupportedList } = vm.runInThisContext('Checksums');
 
 const algorithms = { 'SHA-256': 'sha256', 'SHA-512': 'sha512', 'SHA-1': 'sha1', 'MD5': 'md5' };
 
@@ -57,6 +58,49 @@ test('finds the hash in pasted text', () => {
   for (const text of ['', 'hello', sha256.slice(1), `${sha256}0`, `${sha256}g`]) {
     assert.equal(parseHash(text), null);
   }
+});
+
+test('rejects tagged hashes of unsupported algorithms', () => {
+  assert.equal(parseHash(`SHA3-256 (setup.exe) = ${'a'.repeat(64)}`), null);
+  assert.equal(parseHash(`BLAKE2b (setup.exe) = ${'a'.repeat(128)}`), null);
+});
+
+test('reads checksum files', () => {
+  const a = 'a'.repeat(64);
+  const b = 'b'.repeat(32);
+  const list = (text, name) => parseList(text, name).map((entry) => ({ ...entry }));
+  const entry = (name, hash = a, algorithm = 'SHA-256') => ({ name, hash, algorithm });
+
+  assert.deepEqual(list(`# comment\r\n${a}  one.iso\r\n${b} *two words.iso\r\n\r\n`),
+    [entry('one.iso'), entry('two words.iso', b, 'MD5')]);
+  assert.deepEqual(list(`${a}  ./dist/one.iso`), [entry('one.iso')]);
+  assert.deepEqual(list(`SHA256 (one (1).iso) = ${a.toUpperCase()}\nSHA3-256 (one.iso) = ${a}`), [entry('one (1).iso')]);
+  assert.deepEqual(list(`${a}\n`, 'one.iso.sha256'), [entry('one.iso')]);
+  assert.deepEqual(list(`${a}\n`, 'SHA256SUMS'), []);
+  assert.deepEqual(list('just some text'), []);
+});
+
+test('written checksum files read back the same', () => {
+  const files = [
+    { name: 'plain.iso', hash: 'a'.repeat(64) },
+    { name: 'আভিজিৎ file.txt', hash: 'b'.repeat(64) },
+    { name: 'back\\slash\nline', hash: 'c'.repeat(64) }
+  ];
+  assert.deepEqual(parseList(formatList(files)).map(({ name, hash }) => ({ name, hash })), files);
+});
+
+test('decodes UTF-8 and the UTF-16 that PowerShell writes', () => {
+  const buffer = (bytes) => new Uint8Array(bytes).buffer;
+  assert.equal(decode(buffer(Buffer.from('\ufeffabc', 'utf16le'))), 'abc');
+  assert.equal(decode(buffer(Buffer.from('\ufeffabc', 'utf8'))), 'abc');
+});
+
+test('recognises checksum file names', () => {
+  for (const name of ['SHA256SUMS', 'sha256sum.txt', 'MD5SUMS', 'app_checksums.txt', 'a.iso.sha256', 'a.md5']) {
+    assert.ok(isListName(name) && !isUnsupportedList(name), name);
+  }
+  for (const name of ['summary.txt', 'setup.exe', 'sumatra.zip']) assert.ok(!isListName(name), name);
+  for (const name of ['B3SUMS', 'b2sums.txt', 'a.iso.b3']) assert.ok(isUnsupportedList(name), name);
 });
 
 test('CSS and JS links carry the current version (fix: node tools/stamp.js)', () => {

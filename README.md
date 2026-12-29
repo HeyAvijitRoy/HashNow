@@ -20,6 +20,8 @@ HashNow is a fast, clean, and privacy-respecting tool for generating and compari
 - **Fully Offline** — No CDN; the WebApp keeps working offline after the first visit
 - **No Tracking** — No analytics, and the WebApp's security policy blocks requests to other servers
 - **Checksum Detection** — The WebApp picks the algorithm from the hash you paste, and shows where two hashes differ
+- **Checksum Files** — In the WebApp, check many files against a `SHA256SUMS` file, or save one for your own files
+- **Check Links** — `#sha256=<hash>` opens the WebApp with the expected hash filled in
 - **Light & Dark Mode** — In the WebApp
 - **Large Files** — The WebApp hashes in chunks, with progress and cancel
 - Mobile-friendly (WebApp [docs]) & cross-platform (Desktop)

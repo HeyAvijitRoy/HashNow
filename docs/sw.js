@@ -2,16 +2,17 @@
 // Add new site files to ASSETS or they will not be available offline.
 // The versions here and in index.html are written by tools/stamp.js.
 const PREFIX = 'hashnow-';
-const CACHE = `${PREFIX}f34b9a0133`;
+const CACHE = `${PREFIX}8c37fb0f5d`;
 const ASSETS = [
   './',
   'index.html',
   'site.webmanifest',
-  'css/style.css?v=b0bc53a4c8',
+  'css/style.css?v=d96984dd98',
   'fonts/work-sans.woff2',
   'js/theme.js?v=35cf27ab97',
-  'js/hasher.js?v=fed57c148d',
-  'js/script.js?v=d249cc3fa6',
+  'js/hasher.js?v=1fdfe0b069',
+  'js/checksums.js?v=2d715a8cfa',
+  'js/script.js?v=f84efb51d2',
   'js/hash-wasm/md5.umd.min.js?v=b437f79fef',
   'js/hash-wasm/sha1.umd.min.js?v=ece1527df7',
   'js/hash-wasm/sha256.umd.min.js?v=0ab0ba5a82',

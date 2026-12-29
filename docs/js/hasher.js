@@ -28,17 +28,5 @@ const HashNow = (() => {
     return hasher.digest('hex');
   }
 
-  const ALGORITHM_BY_LENGTH = { 32: 'MD5', 40: 'SHA-1', 64: 'SHA-256', 128: 'SHA-512' };
-
-  // Finds the hash in pasted text, which may be a whole checksum line such as
-  // "<hash>  file.iso" or "SHA256 (file.iso) = <hash>". Returns null if none.
-  function parseHash(text) {
-    for (const run of text.match(/(?<![0-9a-z])[0-9a-f]+(?![0-9a-z])/gi) || []) {
-      const algorithm = ALGORITHM_BY_LENGTH[run.length];
-      if (algorithm) return { hash: run.toLowerCase(), algorithm };
-    }
-    return null;
-  }
-
-  return { CHUNK_SIZE, hashText, hashBlob, parseHash };
+  return { CHUNK_SIZE, hashText, hashBlob };
 })();
