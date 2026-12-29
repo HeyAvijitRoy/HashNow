@@ -217,6 +217,8 @@ fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; bord
 .help dd { margin: 0 0 12px; }
 
 .help .more { margin-top: 12px; }
+.download { display: inline-block; padding: 11px 22px; border-radius: 6px; font-weight: 600; text-decoration: none; color: var(--button-ink); background: var(--button); }
+.download:hover { background: var(--button-hover); }
 
 /* Questions, and the guide */
 .faq { margin-top: clamp(48px, 7vw, 80px); }

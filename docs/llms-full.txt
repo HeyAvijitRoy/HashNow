@@ -64,6 +64,8 @@ The free Windows app adds Verify with HashNow to the right-click menu of your fi
 
 Download for Windows
 
+Version 2.0.0, 108 MB, for 64-bit Windows 10 and 11. Windows may warn about an unknown publisher. There is also a portable version, and release notes.
+
 ### Questions and answers
 
 #### Are my files uploaded?

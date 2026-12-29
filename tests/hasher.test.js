@@ -133,6 +133,15 @@ test('structured data is valid and says the same as the pages', () => {
   }
 });
 
+test('download links point to the current version of the app', () => {
+  const { version } = JSON.parse(fs.readFileSync(path.join(root, 'app', 'package.json'), 'utf8'));
+  for (const file of ['README.md', 'docs/index.html']) {
+    const links = [...fs.readFileSync(path.join(root, file), 'utf8').matchAll(/releases\/download\/v([\d.]+)\/HashNow-(?:Setup|Portable)-([\d.]+)\.exe/g)];
+    assert.ok(links.length >= 2, file);
+    for (const link of links) assert.deepEqual([link[1], link[2]], [version, version], file);
+  }
+});
+
 test('the site can still be adapted for the Windows app', () => {
   const { status, stderr } = require('node:child_process')
     .spawnSync(process.execPath, [path.join(root, 'app', 'build', 'prepare.js')], { encoding: 'utf8' });
