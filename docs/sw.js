@@ -2,7 +2,7 @@
 // Add new site files to ASSETS or they will not be available offline.
 // The versions here and in index.html are written by tools/stamp.js.
 const PREFIX = 'hashnow-';
-const CACHE = `${PREFIX}731b53cc95`;
+const CACHE = `${PREFIX}dbb22bf7c0`;
 const ASSETS = [
   './',
   'index.html',
