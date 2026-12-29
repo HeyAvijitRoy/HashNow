@@ -225,11 +225,36 @@ fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; bord
 .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 60px; margin-top: 24px; }
 h3 { margin: 0 0 6px; font-size: 18px; font-weight: 620; line-height: 1.3; }
 
-.support { margin-top: clamp(48px, 7vw, 80px); }
-.support p { max-width: 38em; margin-top: 12px; }
-.support-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-.support-links a { padding: 10px 20px; border: 1px solid var(--line); border-radius: 6px; font-weight: 600; text-decoration: none; }
-.support-links a:hover { background: var(--soft); }
+.support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px 40px;
+  margin-top: clamp(48px, 7vw, 80px);
+  padding: 28px 32px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.support p { max-width: 31em; margin-top: 10px; }
+.support-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.support-links a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.support-links img { width: auto; height: 20px; }
+.support-links .paypal { color: #ffffff; background: #273b66; border-color: #273b66; }
+.support-links .paypal:hover { background: #35508a; }
+/* White in dark mode too: the Ko-fi logo has black letters */
+.support-links .ko-fi { color: #263f39; background: #ffffff; border-color: #83958f; }
+.support-links .ko-fi:hover { background: #f5f3ed; }
 
 a.brand { text-decoration: none; }
 .article { max-width: 720px; padding-top: clamp(20px, 4vw, 44px); }

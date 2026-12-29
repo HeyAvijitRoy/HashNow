@@ -2,13 +2,13 @@
 // Add new site files to ASSETS or they will not be available offline.
 // The versions here and in index.html are written by tools/stamp.js.
 const PREFIX = 'hashnow-';
-const CACHE = `${PREFIX}100665e1f0`;
+const CACHE = `${PREFIX}cf4c7a0068`;
 const ASSETS = [
   './',
   'index.html',
   'guide/',
   'site.webmanifest',
-  'css/style.css?v=4210c0dcdb',
+  'css/style.css?v=6a45fca971',
   'fonts/work-sans.woff2',
   'js/theme.js?v=35cf27ab97',
   'js/analytics.js?v=8efcc36f52',
@@ -21,6 +21,8 @@ const ASSETS = [
   'js/hash-wasm/sha512.umd.min.js?v=ef8bd02935',
   'images/by-avropi-labs-for-light.svg',
   'images/by-avropi-labs-for-dark.svg',
+  'images/paypal-wordmark.svg',
+  'images/ko-fi-wordmark.avif',
   'icons/hashnow-32.png',
   'icons/hashnow-128.png',
   'icons/hashnow-180.png',
