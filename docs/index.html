@@ -3,24 +3,216 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Makes the browser itself block requests to any other server -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
-  <title>HashNow: check a file's SHA-256, SHA-512, SHA-1 or MD5 hash</title>
-  <meta name="description" content="Check that a download is the file you wanted. Generate and compare SHA-256, SHA-512, SHA-1 and MD5 hashes in your browser. Nothing is uploaded." />
+  <!-- The browser itself blocks requests to any other server. Google Analytics counts visits; see js/analytics.js -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>SHA-256 and MD5 Checksum Calculator, No Upload | HashNow</title>
+  <meta name="description" content="Free online checksum calculator and verifier. Get and compare SHA-256, SHA-512, SHA-1 and MD5 hashes of files or text. Your files are never uploaded." />
+  <meta name="author" content="Avijit Roy" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://avijitroy.com/HashNow/" />
+  <link rel="alternate" type="text/plain" href="https://avijitroy.com/HashNow/llms.txt" title="Summary for AI assistants" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="HashNow" />
-  <meta property="og:description" content="Check that a file is the one you wanted. It is not uploaded." />
+  <meta property="og:site_name" content="HashNow" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="SHA-256 and MD5 Checksum Calculator, No Upload | HashNow" />
+  <meta property="og:description" content="Free online checksum calculator and verifier. Get and compare SHA-256, SHA-512, SHA-1 and MD5 hashes of files or text. Your files are never uploaded." />
   <meta property="og:url" content="https://avijitroy.com/HashNow/" />
-  <meta property="og:image" content="https://avijitroy.com/HashNow/icons/hashnow-180.png" />
+  <meta property="og:image" content="https://avijitroy.com/HashNow/images/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="HashNow showing that a file matches its SHA-256 checksum" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="icons/hashnow-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/hashnow-180.png" />
   <link rel="manifest" href="site.webmanifest" />
 
   <script src="js/theme.js?v=35cf27ab97"></script>
-  <link rel="stylesheet" href="css/style.css?v=d96984dd98" />
+  <script src="js/analytics.js?v=8efcc36f52" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=4bfa81b2bb" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://avijitroy.com/HashNow/#page",
+      "url": "https://avijitroy.com/HashNow/",
+      "name": "SHA-256 and MD5 Checksum Calculator, No Upload | HashNow",
+      "description": "Free online checksum calculator and verifier. Get and compare SHA-256, SHA-512, SHA-1 and MD5 hashes of files or text. Your files are never uploaded.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://avijitroy.com/HashNow/#website"
+      },
+      "about": {
+        "@id": "https://avijitroy.com/HashNow/#software"
+      },
+      "mainEntity": {
+        "@id": "https://avijitroy.com/HashNow/#software"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://avijitroy.com/HashNow/images/share.png",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://avijitroy.com/HashNow/#breadcrumb"
+      },
+      "dateModified": "2026-12-29"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avijitroy.com/HashNow/#website",
+      "name": "HashNow",
+      "url": "https://avijitroy.com/HashNow/",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://avijitroy.com/#person"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://avijitroy.com/HashNow/#software",
+      "name": "HashNow",
+      "description": "HashNow is a free, open-source web app that calculates and verifies SHA-256, SHA-512, SHA-1 and MD5 checksums of files and text in the browser, without uploading them.",
+      "url": "https://avijitroy.com/HashNow/",
+      "mainEntityOfPage": {
+        "@id": "https://avijitroy.com/HashNow/#page"
+      },
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and WebAssembly",
+      "image": "https://avijitroy.com/HashNow/images/share.png",
+      "license": "https://github.com/HeyAvijitRoy/HashNow/blob/main/LICENSE",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "SHA-256, SHA-512, SHA-1 and MD5 hashes of files and text",
+        "Compare a file with a known hash and see where they differ",
+        "Detect the algorithm from a pasted hash",
+        "Check many files against a checksum file such as SHA256SUMS",
+        "Save a checksum file for your own files",
+        "Share links that open with the expected hash filled in",
+        "Work offline after the first visit",
+        "Light and dark mode"
+      ],
+      "sameAs": [
+        "https://github.com/HeyAvijitRoy/HashNow"
+      ],
+      "author": {
+        "@id": "https://avijitroy.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://avijitroy.com/#person",
+      "name": "Avijit Roy",
+      "url": "https://avijitroy.com/",
+      "sameAs": [
+        "https://www.linkedin.com/in/HeyAvijitRoy/",
+        "https://github.com/HeyAvijitRoy",
+        "https://orcid.org/0009-0007-8036-0952",
+        "https://scholar.google.com/citations?user=mCpLl1EAAAAJ"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://avijitroy.com/HashNow/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://avijitroy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://avijitroy.com/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HashNow",
+          "item": "https://avijitroy.com/HashNow/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://avijitroy.com/HashNow/#faq",
+      "url": "https://avijitroy.com/HashNow/",
+      "inLanguage": "en-US",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are my files uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Your browser reads the files and computes the hashes on your own device. This website uses Google Analytics to count visits, but file names, file contents, text and hashes are never sent to it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a file hash or checksum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a short code computed from every byte of a file. The same file always gives the same hash, and even a tiny change gives a completely different one. Comparing two hashes shows whether two files are the same."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I tell which algorithm a hash uses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually by its length. MD5 has 32 characters, SHA-1 has 40, SHA-256 has 64 and SHA-512 has 128. HashNow uses the length to pick the algorithm when you paste a hash."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a match mean the file is safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It means the file is exactly the one the hash was made from. That is only as trustworthy as the place you got the hash, so take it from the official website of the software."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a limit on file size?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no fixed limit. HashNow reads files in small parts instead of loading them whole, so files larger than 2 GB work too. Bigger files take longer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does HashNow work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. After your first visit the page also opens without an internet connection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is HashNow free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. HashNow is free and open source under the MIT License, and needs no account."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -34,8 +226,8 @@
 
   <main>
     <div class="intro">
-      <h1>Check that a file is the one you wanted</h1>
-      <p>Get the hash of a file or some text, and compare it with the one you were given. It all happens on your device. Nothing is uploaded.</p>
+      <h1>Check a file's checksum without uploading it</h1>
+      <p>Get the SHA-256, SHA-512, SHA-1 or MD5 hash of a file or some text, and compare it with the one you were given. It all happens on your device.</p>
     </div>
 
     <div class="inputs">
@@ -120,6 +312,7 @@
           <li>Paste it above, then choose the file you downloaded.</li>
           <li>Green means the file matches that hash. If it is red, don't open the file. Download it again from the official site.</li>
         </ol>
+        <p class="more"><a href="guide/">How to do this on Windows, Mac and Linux</a></p>
       </section>
       <section>
         <h2>If you share files</h2>
@@ -135,6 +328,40 @@
         </dl>
       </section>
     </div>
+
+    <section class="faq">
+      <h2>Questions and answers</h2>
+      <div class="faq-list">
+        <div id="privacy">
+          <h3>Are my files uploaded?</h3>
+          <p>No. Your browser reads the files and computes the hashes on your own device. This website uses Google Analytics to count visits, but file names, file contents, text and hashes are never sent to it.</p>
+        </div>
+        <div>
+          <h3>What is a file hash or checksum?</h3>
+          <p>It is a short code computed from every byte of a file. The same file always gives the same hash, and even a tiny change gives a completely different one. Comparing two hashes shows whether two files are the same.</p>
+        </div>
+        <div>
+          <h3>How can I tell which algorithm a hash uses?</h3>
+          <p>Usually by its length. MD5 has 32 characters, SHA-1 has 40, SHA-256 has 64 and SHA-512 has 128. HashNow uses the length to pick the algorithm when you paste a hash.</p>
+        </div>
+        <div>
+          <h3>Does a match mean the file is safe?</h3>
+          <p>It means the file is exactly the one the hash was made from. That is only as trustworthy as the place you got the hash, so take it from the official website of the software.</p>
+        </div>
+        <div>
+          <h3>Is there a limit on file size?</h3>
+          <p>There is no fixed limit. HashNow reads files in small parts instead of loading them whole, so files larger than 2 GB work too. Bigger files take longer.</p>
+        </div>
+        <div>
+          <h3>Does HashNow work offline?</h3>
+          <p>Yes. After your first visit the page also opens without an internet connection.</p>
+        </div>
+        <div>
+          <h3>Is HashNow free?</h3>
+          <p>Yes. HashNow is free and open source under the MIT License, and needs no account.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -144,8 +371,10 @@
     </a>
     <p>
       <span>&copy; <span id="year">2026</span> <a href="https://avijitroy.com" target="_blank" rel="noopener">Avijit Roy</a></span>
-      <a href="https://github.com/arkabyo/HashNow" target="_blank" rel="noopener">Source code</a>
-      <a href="https://github.com/arkabyo/HashNow/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      <a href="guide/">Guide</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/HeyAvijitRoy/HashNow" target="_blank" rel="noopener">Source code</a>
+      <a href="https://github.com/HeyAvijitRoy/HashNow/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
     </p>
   </footer>
 

@@ -2,7 +2,7 @@
 
 [![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-blue)](https://HeyAvijitRoy.github.io/HashNow/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)  
-[![Desktop Release](https://img.shields.io/badge/release-v1.0.0-green)](https://github.com/arkabyo/HashNow/releases/tag/v1.0.0)
+[![Desktop Release](https://img.shields.io/badge/release-v1.0.0-green)](https://github.com/HeyAvijitRoy/HashNow/releases/tag/v1.0.0)
 
 HashNow is a fast, clean, and privacy-respecting tool for generating and comparing cryptographic hashes — entirely in your browser or via a standalone desktop app.
 
@@ -18,7 +18,7 @@ HashNow is a fast, clean, and privacy-respecting tool for generating and compari
 - Real-time Hash Comparison
 - **100% Client-Side** — Nothing is uploaded, ever
 - **Fully Offline** — No CDN; the WebApp keeps working offline after the first visit
-- **No Tracking** — No analytics, and the WebApp's security policy blocks requests to other servers
+- **Private** — File names, contents, text and hashes never leave the device. The website counts visits with Google Analytics, and its security policy blocks requests to any other server
 - **Checksum Detection** — The WebApp picks the algorithm from the hash you paste, and shows where two hashes differ
 - **Checksum Files** — In the WebApp, check many files against a `SHA256SUMS` file, or save one for your own files
 - **Check Links** — `#sha256=<hash>` opens the WebApp with the expected hash filled in
@@ -41,8 +41,8 @@ HashNow is a fast, clean, and privacy-respecting tool for generating and compari
 
 Download the standalone Windows executables from the latest release:
 
-- ⬇️ [HashNow-Portable-1.0.0.exe](https://github.com/arkabyo/HashNow/releases/download/v1.0.0/HashNow-Portable-1.0.0.exe) (no install required)  
-- ⬇️ [HashNow-Setup-1.0.0.exe](https://github.com/arkabyo/HashNow/releases/download/v1.0.0/HashNow-Setup-1.0.0.exe) (installer)
+- ⬇️ [HashNow-Portable-1.0.0.exe](https://github.com/HeyAvijitRoy/HashNow/releases/download/v1.0.0/HashNow-Portable-1.0.0.exe) (no install required)  
+- ⬇️ [HashNow-Setup-1.0.0.exe](https://github.com/HeyAvijitRoy/HashNow/releases/download/v1.0.0/HashNow-Setup-1.0.0.exe) (installer)
 
 ### Building from Source (Desktop)
 
@@ -66,7 +66,7 @@ npm run dist  # produces both portable and installer executables under dist/
 ## Local WebApp Development
 
 ```bash
-git clone https://github.com/arkabyo/HashNow.git
+git clone https://github.com/HeyAvijitRoy/HashNow.git
 cd HashNow/docs
 open index.html
 ```
@@ -84,6 +84,8 @@ After changing any CSS or JS in `docs/`, update the versions in its links, or vi
 ```bash
 node tools/stamp.js
 ```
+
+After changing the help or guide texts, run `node tools/llms.js` to update `llms-full.txt`, and keep the questions in the page's JSON-LD the same as the visible ones. The tests check all three.
 
 ---
 

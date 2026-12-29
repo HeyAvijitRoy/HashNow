@@ -216,6 +216,23 @@ fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; bord
 .help dt { font-weight: 620; }
 .help dd { margin: 0 0 12px; }
 
+.help .more { margin-top: 12px; }
+
+/* Questions, and the guide */
+.faq { margin-top: clamp(48px, 7vw, 80px); }
+.faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 60px; margin-top: 24px; }
+h3 { margin: 0 0 6px; font-size: 18px; font-weight: 620; line-height: 1.3; }
+
+a.brand { text-decoration: none; }
+.article { max-width: 720px; padding-top: clamp(20px, 4vw, 44px); }
+.article .lead { margin-top: 18px; font-size: 19px; color: var(--muted); }
+.article h2 { margin: 44px 0 14px; }
+.article p + p, .article ol + p, .article pre + p { margin-top: 14px; }
+.article ol, .article ul { margin: 0; padding-left: 1.3em; }
+.article li + li { margin-top: 8px; }
+code { font-family: var(--mono); font-size: .92em; }
+.article pre { margin: 14px 0 0; padding: 14px 18px; overflow-x: auto; border-radius: 8px; color: var(--band-ink); background: var(--band); }
+
 /* Footer */
 footer {
   display: flex;
@@ -248,7 +265,7 @@ footer p { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; }
 #toast.show-toast { opacity: 1; visibility: visible; }
 
 @media (max-width: 720px) {
-  .inputs, .help { grid-template-columns: 1fr; }
+  .inputs, .help, .faq-list { grid-template-columns: 1fr; }
   .drop-zone { min-height: 150px; }
   textarea { min-height: 120px; }
   fieldset { gap: 6px; }

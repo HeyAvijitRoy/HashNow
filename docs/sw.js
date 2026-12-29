@@ -2,14 +2,16 @@
 // Add new site files to ASSETS or they will not be available offline.
 // The versions here and in index.html are written by tools/stamp.js.
 const PREFIX = 'hashnow-';
-const CACHE = `${PREFIX}8c37fb0f5d`;
+const CACHE = `${PREFIX}731b53cc95`;
 const ASSETS = [
   './',
   'index.html',
+  'guide/',
   'site.webmanifest',
-  'css/style.css?v=d96984dd98',
+  'css/style.css?v=4bfa81b2bb',
   'fonts/work-sans.woff2',
   'js/theme.js?v=35cf27ab97',
+  'js/analytics.js?v=8efcc36f52',
   'js/hasher.js?v=1fdfe0b069',
   'js/checksums.js?v=2d715a8cfa',
   'js/script.js?v=f84efb51d2',

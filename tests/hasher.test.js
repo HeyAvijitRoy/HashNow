@@ -103,8 +103,32 @@ test('recognises checksum file names', () => {
   for (const name of ['B3SUMS', 'b2sums.txt', 'a.iso.b3']) assert.ok(isUnsupportedList(name), name);
 });
 
-test('CSS and JS links carry the current version (fix: node tools/stamp.js)', () => {
-  const stamp = path.join(__dirname, '..', 'tools', 'stamp.js');
-  const { status, stderr } = require('node:child_process').spawnSync(process.execPath, [stamp, '--check'], { encoding: 'utf8' });
-  assert.equal(status, 0, stderr);
+const root = path.join(__dirname, '..');
+const page = (file) => fs.readFileSync(path.join(root, 'docs', file), 'utf8').replaceAll('\r\n', '\n');
+
+for (const tool of ['stamp.js', 'llms.js']) {
+  test(`generated content is up to date (fix: node tools/${tool})`, () => {
+    const { status, stderr } = require('node:child_process')
+      .spawnSync(process.execPath, [path.join(root, 'tools', tool), '--check'], { encoding: 'utf8' });
+    assert.equal(status, 0, stderr);
+  });
+}
+
+test('structured data is valid and says the same as the pages', () => {
+  for (const file of ['index.html', 'guide/index.html']) {
+    const html = page(file);
+    const json = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)[1];
+    const graph = JSON.parse(json)['@graph'];
+    const canonical = /rel="canonical" href="([^"]+)"/.exec(html)[1];
+    assert.equal(graph.find((node) => node['@type'] === 'WebPage').url, canonical);
+    assert.ok(page('sitemap.xml').includes(`<loc>${canonical}</loc>`));
+
+    const ids = new Set(graph.map((node) => node['@id']));
+    for (const [, id] of json.matchAll(/\{\s*"@id": "([^"]+)"\s*\}/g)) assert.ok(ids.has(id), `${file}: ${id}`);
+
+    const questions = graph.find((node) => node['@type'] === 'FAQPage')?.mainEntity || [];
+    for (const { name, acceptedAnswer } of questions) {
+      assert.ok(html.includes(`<h3>${name}</h3>\n          <p>${acceptedAnswer.text}</p>`), name);
+    }
+  }
 });
