@@ -2,7 +2,7 @@
 
 [![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-blue)](https://HeyAvijitRoy.github.io/HashNow/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)  
-[![Desktop Release](https://img.shields.io/badge/release-v1.0.0-green)](https://github.com/HeyAvijitRoy/HashNow/releases/tag/v1.0.0)
+[![Desktop Release](https://img.shields.io/badge/release-v2.0.0-green)](https://github.com/HeyAvijitRoy/HashNow/releases/latest)
 
 HashNow is a fast, clean, and privacy-respecting tool for generating and comparing cryptographic hashes — entirely in your browser or via a standalone desktop app.
 
@@ -10,21 +10,21 @@ HashNow is a fast, clean, and privacy-respecting tool for generating and compari
 
 ## Features
 
-- Supports **SHA-256**, **SHA-1**, and **MD5** (plus **SHA-512** in the WebApp)
+- Supports **SHA-256**, **SHA-512**, **SHA-1**, and **MD5**
 - Drag & Drop File Support
 - Text Hashing
 - Auto-update on algorithm change
 - One-click Copy to Clipboard
 - Real-time Hash Comparison
 - **100% Client-Side** — Nothing is uploaded, ever
-- **Fully Offline** — No CDN; the WebApp keeps working offline after the first visit
-- **Private** — File names, contents, text and hashes never leave the device. The website counts visits with Google Analytics, and its security policy blocks requests to any other server
-- **Checksum Detection** — The WebApp picks the algorithm from the hash you paste, and shows where two hashes differ
-- **Checksum Files** — In the WebApp, check many files against a `SHA256SUMS` file, or save one for your own files
-- **Check Links** — `#sha256=<hash>` opens the WebApp with the expected hash filled in
-- **Light & Dark Mode** — In the WebApp
-- **Large Files** — The WebApp hashes in chunks, with progress and cancel
-- Mobile-friendly (WebApp [docs]) & cross-platform (Desktop)
+- **Fully Offline** — No CDN; the website keeps working offline after the first visit
+- **Private** — File names, contents, text and hashes never leave the device. The website (not the app) counts visits with Google Analytics, and its security policy blocks requests to any other server
+- **Checksum Detection** — HashNow picks the algorithm from the hash you paste, and shows where two hashes differ
+- **Checksum Files** — Check many files against a `SHA256SUMS` file, or save one for your own files
+- **Check Links** — `#sha256=<hash>` opens the website with the expected hash filled in
+- **Light & Dark Mode**
+- **Large Files** — Hashes in chunks, with progress and cancel
+- Mobile-friendly (WebApp [docs]) & a Windows app
 
 ---
 
@@ -37,29 +37,36 @@ HashNow is a fast, clean, and privacy-respecting tool for generating and compari
 
 ---
 
-## Desktop App (v1.0.0)
+## Windows App
 
-Download the standalone Windows executables from the latest release:
+Download it from the [latest release](https://github.com/HeyAvijitRoy/HashNow/releases/latest):
 
-- ⬇️ [HashNow-Portable-1.0.0.exe](https://github.com/HeyAvijitRoy/HashNow/releases/download/v1.0.0/HashNow-Portable-1.0.0.exe) (no install required)  
-- ⬇️ [HashNow-Setup-1.0.0.exe](https://github.com/HeyAvijitRoy/HashNow/releases/download/v1.0.0/HashNow-Setup-1.0.0.exe) (installer)
+- **HashNow-Setup** installs the app and adds **Verify with HashNow** to the right-click menu of files.
+- **HashNow-Portable** runs without installing, and without the right-click menu.
 
-### Building from Source (Desktop)
+The app has everything the website has, without analytics. The installed version updates itself from the releases here, which you can switch off in the Help menu. The portable version does not update itself. Apart from that, the app never connects to the internet.
+
+The files are not code-signed yet, so Windows SmartScreen may warn about an unknown publisher. Check the download against the `SHA256SUMS` file of the release.
+
+### Building from Source
+
+The app is the website from `docs/` in an Electron window. The build copies it, so change things there and not in `app/site/`.
 
 ```bash
-cd Desktop
+cd app
 npm install
-npm start    # launch in development mode
-npm install --save-dev electron-builder # Install Electron Builder for packaging the app into installer & portable .exe
-npm run dist  # produces both portable and installer executables under dist/
+npm start      # run it
+npm run dist   # make the installer and the portable .exe in app/dist/
 ```
+
+A release needs both `.exe` files, `latest.yml` and the `.blockmap` file from `app/dist/`. Installed apps find the update through `latest.yml`.
 
 ---
 
 ## Tech Stack
 
 - **WebApp**: Vanilla JavaScript and CSS, [hash-wasm](https://github.com/Daninet/hash-wasm)
-- **Desktop**: Electron, SparkMD5 (fallback for MD5), Bootstrap 5 UI
+- **Windows app**: Electron, with the same code as the WebApp
 
 ---
 

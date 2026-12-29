@@ -1,0 +1,61 @@
+{
+  "name": "hashnow",
+  "productName": "HashNow",
+  "version": "2.0.0",
+  "description": "Checksum calculator and verifier",
+  "author": "Avijit Roy",
+  "license": "MIT",
+  "homepage": "https://avijitroy.com/HashNow/",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "prepare-site": "node build/prepare.js",
+    "start": "npm run prepare-site && electron .",
+    "dist": "npm run prepare-site && electron-builder --win --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.hashnow.desktop",
+    "files": [
+      "main.js",
+      "preload.js",
+      "updates.js",
+      "site/**"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "publish": {
+      "provider": "github",
+      "owner": "HeyAvijitRoy",
+      "repo": "HashNow"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "artifactName": "HashNow-Setup-${version}.${ext}",
+      "include": "build/installer.nsh"
+    },
+    "portable": {
+      "artifactName": "HashNow-Portable-${version}.${ext}"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  }
+}

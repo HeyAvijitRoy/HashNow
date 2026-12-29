@@ -1,9 +1,7 @@
-# Desktop build artifacts
-/Desktop/dist/
-/Desktop/node_modules/
-
-# WebApp dependencies (if you ever add those)
-/WebApp/node_modules/
+# Desktop app: dependencies, and what the build makes
+/app/node_modules/
+/app/site/
+/app/dist/
 
 # OS files
 .DS_Store

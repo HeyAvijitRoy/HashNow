@@ -132,3 +132,9 @@ test('structured data is valid and says the same as the pages', () => {
     }
   }
 });
+
+test('the site can still be adapted for the Windows app', () => {
+  const { status, stderr } = require('node:child_process')
+    .spawnSync(process.execPath, [path.join(root, 'app', 'build', 'prepare.js')], { encoding: 'utf8' });
+  assert.equal(status, 0, stderr);
+});

@@ -26,6 +26,10 @@ A link can open HashNow with the expected hash already filled in, for example ne
 - [HashNow](https://avijitroy.com/HashNow/): Calculate and verify checksums.
 - [How to verify a file's checksum](https://avijitroy.com/HashNow/guide/): The steps in the browser, and the commands for Windows, Mac and Linux.
 
+## Windows app
+
+- [Download](https://github.com/HeyAvijitRoy/HashNow/releases/latest): An installer, which adds "Verify with HashNow" to the right-click menu and updates itself, and a portable version.
+
 ## Source
 
 - [Source code](https://github.com/HeyAvijitRoy/HashNow): MIT License.
