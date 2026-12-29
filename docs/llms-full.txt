@@ -96,6 +96,10 @@ Yes. After your first visit the page also opens without an internet connection.
 
 Yes. HashNow is free and open source under the MIT License, and needs no account.
 
+### Support HashNow
+
+HashNow is free, open source, and ad-free. If it’s saved you time, buying me a coffee helps me keep improving it.
+
 ## How to verify a file's checksum
 
 A checksum, or hash, tells you whether a download arrived complete and unchanged. Compare the one published on the official website with the one you compute from your file. If they are the same, so are the files.

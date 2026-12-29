@@ -102,6 +102,12 @@ npm run dist   # make the installer and the portable version in app/dist/
 
 Installed apps find the new version through `latest.yml` and install it, so test a release before publishing it.
 
+## ☕ Support HashNow
+
+HashNow is free, open source, and ad-free. If it’s saved you time, buying me a coffee helps me keep improving it.
+
+[![Support HashNow on Ko-fi](https://img.shields.io/badge/Ko--fi-99423D?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/heyavijitroy) [![Support HashNow with PayPal](https://img.shields.io/badge/PayPal-273B66?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?business=BH8LPC5J78KAQ&no_recurring=0&item_name=HashNow+is+free%2C+open+source%2C+and+ad-free.+If+it%E2%80%99s+saved+you+time%2C+buying+me+a+coffee+helps+me+keep+improving+it.&currency_code=USD)
+
 ## 📄 License
 
 [MIT](LICENSE)
