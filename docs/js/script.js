@@ -1,251 +1,245 @@
-const textInput = document.getElementById('textInput');
-const fileInput = document.getElementById('fileInput');
-const fileDropZone = document.getElementById('fileDropZone');
-const fileNameDisplay = document.getElementById('fileName');
-const algorithmSelect = document.getElementById('algorithm');
-const hashButton = document.getElementById('hashButton'); // Not used anymore
-const hashOutput = document.getElementById('hashOutput');
-const outputLabel = document.getElementById('outputLabel');
-const copyButton = document.getElementById('copyButton');
-const compareInput = document.getElementById('compareInput');
-const compareResult = document.getElementById('compareResult');
-const toast = document.getElementById('toast');
+const $ = (id) => document.getElementById(id);
 
-let currentHash = '';
+const textInput = $('textInput');
+const fileInput = $('fileInput');
+const fileDropZone = $('fileDropZone');
+const fileRow = $('fileRow');
+const fileNameText = $('fileNameText');
+const algorithmOptions = document.querySelectorAll('input[name="algorithm"]');
+const weakNote = $('weakNote');
+const band = $('band');
+const verdict = $('verdict');
+const hashOutput = $('hashOutput');
+const expectedRow = $('expectedRow');
+const expectedOutput = $('expectedOutput');
+const copyButton = $('copyButton');
+const elapsedTime = $('elapsedTime');
+const progressPanel = $('progressPanel');
+const progressBar = $('progressBar');
+const progressText = $('progressText');
+const compareInput = $('compareInput');
+const toast = $('toast');
+
+const PROGRESS_DELAY_MS = 200;
+
 let currentFile = null;
+let currentHash = '';
+let message = ''; // Shown in place of a verdict while there is no hash
+// Every new job gets a new number. A job whose number is out of date must not
+// touch the page: its input or algorithm is no longer what the user sees.
+let currentJob = 0;
+let progressTimer;
+let toastTimer;
 
-function bufferToHex(buffer) {
-  return [...new Uint8Array(buffer)]
-    .map(b => b.toString(16).padStart(2, '0'))
-    .join('');
-}
-
-// Hash Compute
-async function computeHash(data, algorithm) {
-  if (algorithm === "MD5") {
-    if (typeof data === 'string') {
-      return SparkMD5.hash(data);
-    } else {
-      return SparkMD5.ArrayBuffer.hash(data);
-    }
+function formatSize(bytes) {
+  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+  let unit = 0;
+  while (bytes >= 1024 && unit < units.length - 1) {
+    bytes /= 1024;
+    unit++;
   }
-
-  const encoder = new TextEncoder();
-  const encoded = typeof data === 'string' ? encoder.encode(data) : data;
-  const hashBuffer = await crypto.subtle.digest(algorithm, encoded);
-  return bufferToHex(hashBuffer);
+  return `${unit ? bytes.toFixed(1) : bytes} ${units[unit]}`;
 }
 
-// Toast - Popup and display
+function formatDuration(ms) {
+  return ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`;
+}
+
 function showToast(message) {
-  const toast = document.getElementById("toast");
-  if (!toast) return;
-
   toast.textContent = message;
-  toast.classList.remove("opacity-0");
-  toast.classList.add("opacity-100");
-
-  setTimeout(() => {
-    toast.classList.remove("opacity-100");
-    toast.classList.add("opacity-0");
-  }, 2000);
+  toast.classList.add('show-toast');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show-toast'), 2000);
 }
 
+const getAlgorithm = () => [...algorithmOptions].find((option) => option.checked).value;
 
+function setAlgorithm(algorithm) {
+  for (const option of algorithmOptions) option.checked = option.value === algorithm;
+}
 
-// Display Hash
-function showHash(hash) {
+// Shows a hash in groups of 8, marking the groups that differ from `other`.
+// The groups are spaced with CSS so that selected text copies without gaps.
+function renderHash(element, hash, other = hash) {
+  const groups = hash.match(/.{8}/g) || [];
+  element.replaceChildren(...groups.map((group, i) => {
+    const span = document.createElement('span');
+    span.textContent = group;
+    if (group !== other.slice(i * 8, i * 8 + 8)) span.className = 'off';
+    return span;
+  }));
+}
+
+function setResult(hash, status) {
   currentHash = hash;
-  const algoName = algorithmSelect.value;
-  outputLabel.textContent = `🔒 Hash Output (${algoName})`;
-  hashOutput.textContent = hash;
-  compareHash();
+  message = hash ? '' : status;
+  copyButton.hidden = !hash;
+  elapsedTime.hidden = !hash;
+  elapsedTime.textContent = hash ? status : '';
+  showVerdict();
 }
 
-// Display Live Elapsed Time
-function startLiveTimer(liveTimerEl) {
-  const start = performance.now();
-  const interval = setInterval(() => {
-    const elapsed = (performance.now() - start) / 1000;
-    liveTimerEl.textContent = `Elapsed: ${elapsed.toFixed(1)}s`;
-  }, 100);
-  return { start, interval };
+function showVerdict() {
+  const algorithm = getAlgorithm();
+  const pasted = compareInput.value.trim();
+  const expected = HashNow.parseHash(pasted);
+  const subject = currentFile ? 'file' : 'text';
+  const comparable = currentHash && expected?.algorithm === algorithm;
+  const matches = comparable && expected.hash === currentHash;
+  const differs = comparable && !matches;
+
+  let text;
+  if (!currentHash) text = message;
+  else if (matches) text = `Match. This ${subject} has the hash you were given.`;
+  else if (differs) text = `No match. This ${subject} does not have the hash you were given.`;
+  else if (expected) text = `The hash you pasted is ${expected.algorithm}. Choose ${expected.algorithm} to compare.`;
+  else if (pasted) text = 'What you pasted is not a complete hash. Check that you copied all of it.';
+  else text = `${algorithm} hash of this ${subject}`;
+
+  verdict.textContent = text;
+  band.dataset.state = matches ? 'match' : differs ? 'differ' : '';
+  renderHash(hashOutput, currentHash, differs ? expected.hash : currentHash);
+  renderHash(expectedOutput, differs ? expected.hash : '', currentHash);
+  expectedRow.hidden = !differs;
 }
 
-// Update Hash
+function hideProgress() {
+  clearTimeout(progressTimer);
+  progressPanel.hidden = true;
+}
+
+function updateProgress(done, total) {
+  const percent = total ? Math.floor((done / total) * 100) : 0;
+  progressBar.value = percent;
+  progressText.textContent = `${percent}% of ${formatSize(total)}`;
+}
+
 async function updateHash() {
-  const algorithm = algorithmSelect.value;
+  const job = ++currentJob;
+  const isCurrent = () => job === currentJob;
+  const algorithm = getAlgorithm();
+  const file = currentFile;
   const text = textInput.value;
-  const file = fileInput.files[0] || currentFile;
-  const elapsedEl = document.getElementById('elapsedTime');
-  const overlay = document.getElementById('processingOverlay');
-  const liveTimer = document.getElementById('liveTimer');
 
-  overlay.style.display = 'none';
-  // If nothing to hash
-  if (!text && !file) {
-    currentHash = '';
-    hashOutput.textContent = "—";
-    compareResult.textContent = "—";
-    compareResult.style.color = "";
-    fileNameDisplay.classList.add("d-none");
-    outputLabel.textContent = `🔒 Hash Output (${algorithm})`;
-    elapsedEl.textContent = `Time Elapsed: —`;
+  hideProgress();
+  fileRow.hidden = !file;
+  weakNote.hidden = algorithm === 'SHA-256' || algorithm === 'SHA-512';
+  weakNote.textContent = `${algorithm} catches damaged files, but not deliberate tampering. Use SHA-256 if you were given one.`;
+
+  if (!file && !text) {
+    setResult('', 'Choose a file or type some text to see its hash.');
     return;
   }
 
-  liveTimer.textContent = "Elapsed: 0.0s";
-  elapsedEl.textContent = "Time Elapsed: —";
-
-  const { start, interval: timerInterval } = startLiveTimer(liveTimer);
-
-  // Show time overlay if file is more than 5mb
-  if (file && file.size > 5 * 1024 * 1024) {
-    overlay.style.display = 'flex';
-  } else {
-    overlay.style.display = 'none';
-  }
-
+  const start = performance.now();
   try {
-    if (text) {
-      currentFile = null;
-      fileNameDisplay.classList.add("d-none");
-      const hash = await computeHash(text, algorithm);
-      clearInterval(timerInterval);
-      overlay.style.display = 'none';
-      showHash(hash);
-      const end = performance.now();
-      elapsedEl.textContent = `Time Elapsed: ${Math.round(end - start)} ms`;
-      return;
-    }
-
+    let hash;
     if (file) {
-      currentFile = file;
-      fileNameText.textContent = `📄 File: ${file.name}`;
-      fileNameDisplay.classList.remove("d-none");
-      const buffer = await file.arrayBuffer();
-      const hash = await computeHash(buffer, algorithm);
-      clearInterval(timerInterval);
-      overlay.style.display = 'none';
-      showHash(hash);
-      const end = performance.now();
-      elapsedEl.textContent = `Time Elapsed: ${Math.round(end - start)} ms`;
+      fileNameText.textContent = `${file.name} (${formatSize(file.size)})`;
+      setResult('', 'Reading the file…');
+      updateProgress(0, file.size);
+      progressTimer = setTimeout(() => { progressPanel.hidden = false; }, PROGRESS_DELAY_MS);
+      hash = await HashNow.hashBlob(file, algorithm, (done) => {
+        if (!isCurrent()) return false;
+        updateProgress(done, file.size);
+      });
+    } else {
+      hash = await HashNow.hashText(text, algorithm);
     }
+    if (!isCurrent()) return;
+    hideProgress();
+    setResult(hash, `Finished in ${formatDuration(performance.now() - start)}`);
   } catch (err) {
-    clearInterval(timerInterval);
-    overlay.style.display = 'none';
-    elapsedEl.textContent = `Time Elapsed: —`;
-    console.error("Hash computation failed:", err);
+    console.error('Hash computation failed:', err);
+    if (!isCurrent()) return;
+    hideProgress();
+    setResult('', file
+      ? 'This file could not be read. It may have been moved or changed, or it may be a folder. Choose it again.'
+      : 'The hash could not be computed. Reload the page and try again.');
   }
 }
 
-// Hash Comparison
-function compareHash() {
-  const input = compareInput.value.trim().toLowerCase();
-  const output = currentHash?.trim().toLowerCase();
+function selectFile(file) {
+  currentFile = file;
+  textInput.value = '';
+  updateHash();
+}
 
-  if (!output || !input) {
-    compareResult.textContent = "—";
-    compareResult.style.color = "";
-    return;
-  }
+$('algorithm').addEventListener('change', updateHash);
 
-  if (input === output) {
-    compareResult.textContent = "✅ Hashes Match!";
-    compareResult.style.color = "green";
-    // showToast("✅ Hashes match!"); // Popup toast notification
+compareInput.addEventListener('input', () => {
+  const expected = HashNow.parseHash(compareInput.value);
+  if (expected && expected.algorithm !== getAlgorithm()) {
+    setAlgorithm(expected.algorithm);
+    updateHash();
   } else {
-    compareResult.textContent = "❌ Hashes Do Not Match";
-    compareResult.style.color = "red";
+    showVerdict();
   }
-}
+});
 
-// Events
-algorithmSelect.addEventListener('change', updateHash);
 textInput.addEventListener('input', () => {
   currentFile = null;
-  fileInput.value = "";
-  if (document.getElementById('fileNameText')) {
-    fileNameText.textContent = "";
-  }
-  fileNameDisplay.classList.add("d-none");
   updateHash();
 });
 
-compareInput.addEventListener('input', compareHash);
-
-copyButton.addEventListener('click', () => {
-  if (currentHash) {
-    navigator.clipboard.writeText(currentHash);
-    showToast("📋 Hash copied to clipboard!");
-  }
-});
-
-// Drag & Drop
 fileDropZone.addEventListener('click', () => fileInput.click());
-
-fileDropZone.addEventListener('dragover', (e) => {
-  e.preventDefault();
-  fileDropZone.classList.add('bg-blue-100');
-});
-
-fileDropZone.addEventListener('dragleave', () => {
-  fileDropZone.classList.remove('bg-blue-100');
-});
-
-fileDropZone.addEventListener('drop', (e) => {
-  e.preventDefault();
-  fileDropZone.classList.remove('bg-blue-100');
-  const files = e.dataTransfer.files;
-  if (files.length > 0) {
-    currentFile = files[0];
-    fileNameText.textContent = `📄 File: ${currentFile.name}`;
-    fileNameDisplay.classList.remove('d-none');
-    textInput.value = "";
-    updateHash();
-  }
-});
-
 fileInput.addEventListener('change', () => {
-  if (fileInput.files.length > 0) {
-    currentFile = fileInput.files[0];
-    fileNameText.textContent = `📄 File: ${currentFile.name}`;
-    textInput.value = "";
-    updateHash();
-  }
+  const file = fileInput.files[0];
+  fileInput.value = ''; // Lets the same file be picked again
+  if (file) selectFile(file);
 });
 
-// Attachment Clear Button
-document.getElementById('clearFileBtn').addEventListener('click', () => {
+// Files can be dropped anywhere: a near miss would otherwise make the browser
+// leave the page and open the file.
+const hasFiles = (event) => event.dataTransfer?.types.includes('Files');
+
+window.addEventListener('dragover', (event) => {
+  if (!hasFiles(event)) return;
+  event.preventDefault();
+  fileDropZone.classList.add('dragover');
+});
+window.addEventListener('dragleave', (event) => {
+  if (!event.relatedTarget) fileDropZone.classList.remove('dragover');
+});
+window.addEventListener('drop', (event) => {
+  if (!hasFiles(event)) return;
+  event.preventDefault();
+  fileDropZone.classList.remove('dragover');
+  if (event.dataTransfer.files.length > 0) selectFile(event.dataTransfer.files[0]);
+});
+
+$('clearFileBtn').addEventListener('click', () => {
   currentFile = null;
-  fileInput.value = '';
-  fileNameDisplay.classList.add('d-none');
   updateHash();
 });
 
-// Reset Button
-document.getElementById('resetBtn').addEventListener('click', () => {
-  textInput.value = '';
-  fileInput.value = '';
-  compareInput.value = '';
+$('cancelBtn').addEventListener('click', () => {
+  currentJob++;
+  hideProgress();
+  setResult('', 'Cancelled. Choose a file or an algorithm to start again.');
+});
+
+$('resetBtn').addEventListener('click', () => {
   currentFile = null;
-  fileNameDisplay.classList.add('d-none');
-  currentHash = '';
-  hashOutput.textContent = '—';
-  compareResult.textContent = '—';
-  compareResult.style.color = '';
-  document.getElementById('elapsedTime').textContent = 'Time Elapsed: —';
-  outputLabel.textContent = `🔒 Hash Output (${algorithmSelect.value})`;
+  textInput.value = '';
+  compareInput.value = '';
+  updateHash();
 });
 
-// Elapsed Time Calculation
-let timerInterval;
-
-document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("processingOverlay").style.display = "none";
+copyButton.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(currentHash);
+    showToast('Hash copied');
+  } catch {
+    showToast('The browser blocked copying. Select the hash and copy it yourself.');
+  }
 });
 
-function hideOverlay() {
-  clearInterval(timerInterval);
-  overlay.style.display = 'none';
+$('year').textContent = new Date().getFullYear();
+updateHash(); // Browsers may restore typed text after a reload
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch((err) => {
+    console.warn('Offline support unavailable:', err);
+  });
 }

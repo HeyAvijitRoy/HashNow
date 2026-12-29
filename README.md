@@ -10,14 +10,18 @@ HashNow is a fast, clean, and privacy-respecting tool for generating and compari
 
 ## Features
 
-- Supports **SHA-256**, **SHA-1**, and **MD5**
+- Supports **SHA-256**, **SHA-1**, and **MD5** (plus **SHA-512** in the WebApp)
 - Drag & Drop File Support
 - Text Hashing
 - Auto-update on algorithm change
 - One-click Copy to Clipboard
 - Real-time Hash Comparison
 - **100% Client-Side** — Nothing is uploaded, ever
-- **Fully Offline** — No internet or CDN needed
+- **Fully Offline** — No CDN; the WebApp keeps working offline after the first visit
+- **No Tracking** — No analytics, and the WebApp's security policy blocks requests to other servers
+- **Checksum Detection** — The WebApp picks the algorithm from the hash you paste, and shows where two hashes differ
+- **Light & Dark Mode** — In the WebApp
+- **Large Files** — The WebApp hashes in chunks, with progress and cancel
 - Mobile-friendly (WebApp [docs]) & cross-platform (Desktop)
 
 ---
@@ -52,7 +56,7 @@ npm run dist  # produces both portable and installer executables under dist/
 
 ## Tech Stack
 
-- **WebApp**: Vanilla JavaScript, Bootstrap 5 (local CSS & JS), Web Crypto API
+- **WebApp**: Vanilla JavaScript and CSS, [hash-wasm](https://github.com/Daninet/hash-wasm)
 - **Desktop**: Electron, SparkMD5 (fallback for MD5), Bootstrap 5 UI
 
 ---
@@ -65,6 +69,14 @@ cd HashNow/docs
 open index.html
 ```
 
+Offline support needs a web server, so it is inactive when the file is opened directly.
+
+Run the hashing tests from the repo root (Node 20+, nothing to install):
+
+```bash
+node --test tests/hasher.test.js
+```
+
 ---
 
 ## License
@@ -75,4 +87,4 @@ open index.html
 
 ### ✍️ Crafted by
 
-Built with ❤️ in NYC by [Avijit Roy](https://avijitroy.com). Crafted in idle time 🌀
+An [AvroPi Labs](https://avropi.com) project, built with ❤️ in NYC by [Avijit Roy](https://avijitroy.com). Crafted in idle time 🌀
